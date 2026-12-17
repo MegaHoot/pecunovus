@@ -51,9 +51,10 @@ The network operates on a **hybrid Proof of Time (PoT) and Proof of Stake (PoS)*
 
 ```
 pecu-novus/
-├── README.md                      ← You are here
+├── README.md                      ← Main repository overview and entry point
 ├── WHITEPAPER_2018.md             ← Original whitepaper (Gauss & Ram, 2018)
 ├── WHITEPAPER.md                  ← Technical whitepaper (Velazquez & Bhardwaj, 2024)
+│
 ├── src/
 │   ├── main.rs                    Node entry point, block producer loop, validator rewards
 │   ├── lib.rs                     Library exports
@@ -65,12 +66,31 @@ pecu-novus/
 │   ├── wallet/                    KeyPair, Wallet, GAK, DAK (KYC)
 │   ├── storage/                   Sled-based persistent storage
 │   └── rpc/                       45+ JSON-RPC methods
+│
 ├── tests/
 │   └── integration_tests.rs       88 tests covering all modules
-└── packages/
-    ├── sdk-typescript/            TypeScript/JS SDK (@pecunovus/sdk)
-    ├── sdk-python/                Python SDK (pecu-sdk)
-    └── sdk-go/                    Go SDK (pecu-sdk-go)
+│
+├── packages/
+│   ├── sdk-typescript/             TypeScript/JS SDK (@pecunovus/sdk)
+│   ├── sdk-python/                 Python SDK (pecu-sdk)
+│   └── sdk-go/                     Go SDK (pecu-sdk-go)
+│
+└── integrations/
+    │
+    ├── layerzero/
+    │   ├── README.md               Pecu Novus Bridge overview and integration documentation
+    │   ├── architecture.md         LayerZero architecture and cross-chain communication
+    │   ├── endpoints.md            Endpoint configuration and supported chain connectivity
+    │   ├── messaging.md            Outbound messaging and interoperability specifications
+    │   └── hx-core.md              HX-Core and PECU EVM integration
+    │
+    └── defillama/
+        ├── README.md               DeFiLlama integration overview
+        ├── methodology.md          TVL, liquidity, volume and fee calculation methodology
+        ├── adapters/
+        │   ├── index.js            Adapter entry point
+        │   └── [protocol adapters] Protocol-specific adapter implementations
+        └── data-definitions.md     On-chain TVL, HootDex CLOB liquidity, volume and fees
 ```
 
 ---
@@ -126,6 +146,28 @@ The hybrid PoT/PoS model eliminates the energy arms race of Proof of Work networ
 | **[XMG Fintech](https://xmgfintech.com)** | Stablecoin, RWA tokenization, and payment portal |
 | **[Pecuscan](https://pecuscan.com)** | Blockchain explorer |
 | **[MegaHoot ChatHive](https://mchathive.com)** | Messaging superapp |
+
+---
+
+## Ecosystem Integrations
+
+Pecu Novus supports an expanding infrastructure ecosystem
+through external interoperability and analytics integrations.
+
+### Cross-Chain Interoperability
+- Pecu Novus Bridge — LayerZero integration
+- Outbound cross-chain messaging
+- HX-Core and PECU EVM interoperability
+
+[LayerZero Integration Documentation](integrations/layerzero/README.md)
+
+### Protocol Analytics
+- DeFiLlama protocol adapters
+- On-chain TVL reporting
+- HootDex CLOB liquidity reporting
+- Trading volume and fee analytics
+
+[DeFiLlama Integration Documentation](integrations/defillama/README.md)
 
 ---
 
